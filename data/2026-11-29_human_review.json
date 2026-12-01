@@ -1,0 +1,27 @@
+{
+  "axiom_id": "a09",
+  "scan_date": "2026-11-29",
+  "reviewed_at": "2026-12-01T17:12:54",
+  "reviewed": [
+    {
+      "axiom_id": "a09",
+      "session_id": "e4e87ce0-c4ed-4cbe-81e1-ce69c93e76e5",
+      "timestamp": "2026-11-24T04:54:14.041Z",
+      "command": "mkdir -p /Users/dj_workstation/.claude/jobs/e4e87ce0/tmp/stash-exp && cd /Users/dj_workstation/.claude/jobs/e4e87ce0/tmp/stash-exp && git init -q -b main . && git config user.email a@b && git config user.name t && echo a > tracked.txt && git add . && git commit -qm init && git branch other && echo new > untracked.txt && git stash push -m plain; echo \"exit=$?\"; git stash list; git checkout other; echo \"checkout exit=$?\"; git status --short",
+      "has_explicit_base": false,
+      "potential_violation": true,
+      "source_path": "/Users/dj_workstation/.claude/projects/-Users-dj-workstation-Code-Exocortex-personal--claude-worktrees-2026-11-24-dev-wave1-fixes-stashfix/e4e87ce0-c4ed-4cbe-81e1-ce69c93e76e5.jsonl",
+      "status": "manual_violation"
+    },
+    {
+      "axiom_id": "a09",
+      "session_id": "557866b5-0513-484d-9a3e-9c663d92df50",
+      "timestamp": "2026-11-23T09:20:19.055Z",
+      "command": "cat > \"$CLAUDE_JOB_DIR/tmp/todo_ops.json\" <<'EOF'\n[\n  {\"op\": \"annotate\", \"ticket\": \"subagent-model-audit-claim-unbacked\", \"note_lines\": [\n    \"  - ⏸️ 2026-11-23 狀態釐清（exocortex-dev resume session，onboard 指派處置分支）：**擱置中，不是已完成**。散文半已於 11-17 落地（`daf5985ec`）；四項稽核本體（change `subagent-audit-claims`，0/12 tasks）仍未 apply，依凍結原則等引擎就位後當設計輸入。命中 commit `e075839b7` 只在 `feature/model-registry` 上，onboard SHALL NOT 據此判已完成。分支處置：只刪本地 ref、`origin/feature/model-registry` 原樣保留（本地刪除待使用者執行 `git branch -D feature/model-registry`），`state_audit` 的 `unmerged_feature_branch` 只掃本地 ref，從此不再每日出聲；`/ctx:next` 仍經 origin ref 列出此 change。重啟時 `git branch feature/model-registry origin/feature/model-registry`\"\n  ]},\n  {\"op\": \"annotate\", \"ticket\": \"prose-rule-posthoc-lint\", \"note_lines\": [\n    \"  - ⏸️ 2026-11-23 狀態釐清（exocortex-dev resume session，onboard 指派處置分支）：**擱置中，不是已完成**。提案 `add-prose-rule-posthoc-checks`（0/22 tasks）停在 explore／propose 階段，零程式碼，依 11-16 凍結原則等引擎。分支處置：只刪本地 ref、`origin/feature/prose-rule-posthoc-lint`（`30d9da4de`）原樣保留當設計輸入（本地刪除待使用者執行 `git branch -D feature/prose-rule-posthoc-lint`），`unmerged_feature_branch` 從此不再每日出聲；`/ctx:next` 仍經 origin ref 列出此 change。重啟時 `git branch feature/prose-rule-posthoc-lint origin/feature/prose-rule-posthoc-lint`\"\n  ]}\n]\nEOF\nuv run python -m infra.harness.todos_commit commit --repo /Users/dj_workstation/Code/Exocortex-personal/.claude/worktrees/exocortex-dev --message \"chore(todos): exocortex-dev 擱置分支處置，釐清兩票狀態\" < \"$CLAUDE_JOB_DIR/tmp/todo_ops.json\" 2>&1 | grep -v VIRTUAL_ENV",
+      "has_explicit_base": true,
+      "potential_violation": false,
+      "source_path": "/Users/dj_workstation/.claude/projects/-Users-dj-workstation-Code-Exocortex-personal--claude-worktrees-exocortex-dev/557866b5-0513-484d-9a3e-9c663d92df50.jsonl",
+      "status": "manual_compliance"
+    }
+  ]
+}
